@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eslyn's Data Hub – Buy Affordable Data Bundles</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap');
+
+:root {
+  --mtn:      #FFCC00;
+  --mtn-dark: #CC9900;
+  --tel:      #E2001A;
+  --tel-dark: #A80014;
+  --at:       #0073CF;
+  --at-dark:  #005599;
+  --green:    #00B96B;
+  --black:    #0C0C0F;
+  --surface:  #16161A;
+  --card:     #1E1E24;
+  --border:   #2A2A32;
+  --muted:    #6B6B80;
+  --text:     #E8E8F0;
+  --white:    #FFFFFF;
+  --r:        14px;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  background:var(--black);
+  color:var(--text);
+  min-height:100vh;
+}
+
+/* ── TOP BAR ── */
+.topbar{
+  background:#111116;
+  border-bottom:1px solid var(--border);
+  padding:8px 24px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  font-size:0.78rem;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.topbar-status{display:flex;align-items:center;gap:8px;}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green);animation:blink 1.8s infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.3;}}
+.topbar-contacts{display:flex;gap:14px;}
+.topbar-contacts a{
+  color:var(--muted);
+  text-decoration:none;
+  display:flex;align-items:center;gap:5px;
+  transition:color .15s;
+}
+.topbar-contacts a:hover{color:var(--text);}
+
+/* ── NAV ── */
+nav{
+  position:sticky;top:0;z-index:200;
+  background:rgba(12,12,15,.92);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+  padding:14px 28px;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+}
+.logo{
+  display:flex;align-items:center;gap:10px;
+  font-size:1.15rem;font-weight:800;letter-spacing:-.4px;
+  text-decoration:none;color:var(--white);
+}
+.logo-icon{
+  width:38px;height:38px;border-radius:10px;
+  background:linear-gradient(135deg,var(--mtn),var(--mtn-dark));
+  display:grid;place-items:center;
+  font-size:1.1rem;font-weight:900;color:var(--black);
+}
+.nav-links{display:flex;gap:4px;}
+.nav-links a{
+  color:var(--muted);text-decoration:none;
+  padding:7px 14px;border-radius:8px;
+  font-size:.875rem;font-weight:500;
+  transition:all .15s;
+}
+.nav-links a:hover,.nav-links a.active{color:var(--white);background:var(--card);}
+.nav-right{display:flex;align-items:center;gap:10px;}
+.wa-btn{
+  background:var(--green);color:var(--white);
+  border:none;border-radius:10px;
+  padding:9px 18px;font-family:inherit;
+  font-size:.85rem;font-weight:700;
+  cursor:pointer;text-decoration:none;
+  display:flex;align-items:center;gap:7px;
+  transition:all .15s;
+}
+.wa-btn:hover{opacity:.88;transform:translateY(-1px);}
+.cart-btn{
+  background:var(--card);border:1px solid var(--border);
+  color:var(--text);border-radius:10px;
+  padding:9px 16px;font-family:inherit;
+  font-size:.85rem;font-weight:600;
+  cursor:pointer;display:flex;align-items:center;gap:7px;
+  transition:all .15s;
+}
+.cart-btn:hover{border-color:var(--muted);}
+.cart-badge{
+  background:var(--mtn);color:var(--black);
+  border-radius:20px;padding:2px 7px;
+  font-size:.72rem;font-weight:800;
+}
+
+/* ── PAGES ── */
+.page{display:none;}
+.page.active{display:block;}
+
+/* ── HERO ── */
+.hero{
+  padding:72px 28px 64px;
+  max-width:1100px;margin:0 auto;
+  display:grid;grid-template-columns:1fr 1fr;
+  align-items:center;gap:48px;
+}
+.hero-label{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(0,185,107,.1);border:1px solid rgba(0,185,107,.25);
+  color:var(--green);border-radius:999px;
+  padding:5px 14px;font-size:.78rem;font-weight:600;
+  font-family:'DM Mono',monospace;margin-bottom:22px;
+}
+h1{
+  font-size:clamp(2rem,4.5vw,3.4rem);font-weight:800;
+  line-height:1.1;letter-spacing:-1.2px;
+  color:var(--white);margin-bottom:16px;
+}
+h1 em{font-style:normal;color:var(--mtn);}
+.hero-desc{
+  color:var(--muted);font-size:1rem;line-height:1.65;
+  margin-bottom:32px;max-width:420px;
+}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap;}
+.btn-primary{
+  background:var(--mtn);color:var(--black);
+  border:none;border-radius:11px;
+  padding:13px 26px;font-family:inherit;
+  font-size:.9rem;font-weight:700;cursor:pointer;
+  transition:all .15s;
+}
+.btn-primary:hover{background:var(--mtn-dark);transform:translateY(-1px);box-shadow:0 8px 24px rgba(255,204,0,.3);}
+.btn-ghost{
+  background:transparent;color:var(--text);
+  border:1px solid var(--border);border-radius:11px;
+  padding:13px 26px;font-family:inherit;
+  font-size:.9rem;font-weight:600;cursor:pointer;
+  transition:all .15s;text-decoration:none;display:inline-block;
+}
+.btn-ghost:hover{border-color:var(--muted);}
+.hero-stats{
+  display:grid;grid-template-columns:1fr 1fr;gap:14px;
+}
+.stat-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--r);padding:22px 20px;
+}
+.stat-icon{font-size:1.4rem;margin-bottom:8px;}
+.stat-val{font-size:1.5rem;font-weight:800;color:var(--white);}
+.stat-label{font-size:.78rem;color:var(--muted);margin-top:2px;}
+
+/* ── SECTION HEADER ── */
+.sec-header{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:24px;
+}
+.sec-title{font-size:1.3rem;font-weight:800;color:var(--white);}
+.sec-link{
+  font-size:.83rem;color:var(--mtn);font-weight:600;
+  text-decoration:none;cursor:pointer;
+  transition:opacity .15s;
+}
+.sec-link:hover{opacity:.75;}
+
+/* ── NETWORK CARDS ── */
+.networks-section{
+  max-width:1100px;margin:0 auto;
+  padding:0 28px 56px;
+}
+.networks-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:16px;
+}
+.net-card{
+  border-radius:var(--r);padding:28px 24px;
+  cursor:pointer;transition:all .18s;
+  position:relative;overflow:hidden;
+  border:2px solid transparent;
+}
+.net-card:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.12);}
+.net-card.mtn{background:linear-gradient(135deg,#1a1600,#201900);}
+.net-card.tel{background:linear-gradient(135deg,#1a0004,#200006);}
+.net-card.at{background:linear-gradient(135deg,#00081a,#000e20);}
+.net-card-glow{
+  position:absolute;top:-40px;right:-40px;
+  width:130px;height:130px;border-radius:50%;
+  opacity:.25;pointer-events:none;
+}
+.net-card.mtn .net-card-glow{background:radial-gradient(var(--mtn),transparent);}
+.net-card.tel .net-card-glow{background:radial-gradient(var(--tel),transparent);}
+.net-card.at .net-card-glow{background:radial-gradient(var(--at),transparent);}
+.net-badge{
+  display:inline-block;padding:6px 14px;
+  border-radius:8px;font-size:.82rem;font-weight:800;
+  font-family:'DM Mono',monospace;letter-spacing:.5px;
+  margin-bottom:14px;
+}
+.mtn .net-badge{background:var(--mtn);color:var(--black);}
+.tel .net-badge{background:var(--tel);color:var(--white);}
+.at .net-badge{background:var(--at);color:var(--white);}
+.net-name{font-size:1.1rem;font-weight:700;color:var(--white);margin-bottom:4px;}
+.net-count{font-size:.82rem;color:var(--muted);margin-bottom:18px;}
+.net-cta{
+  font-size:.82rem;font-weight:600;
+  display:flex;align-items:center;gap:5px;
+}
+.mtn .net-cta{color:var(--mtn);}
+.tel .net-cta{color:var(--tel);}
+.at .net-cta{color:var(--at);}
+
+/* ── POPULAR ── */
+.popular-section{
+  max-width:1100px;margin:0 auto;
+  padding:0 28px 56px;
+}
+.popular-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+  gap:14px;
+}
+.pop-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--r);padding:20px 18px;
+  display:flex;flex-direction:column;
+  cursor:pointer;transition:all .17s;
+  position:relative;overflow:hidden;
+}
+.pop-card:hover{border-color:#444;transform:translateY(-3px);}
+.pop-card.featured{border-color:var(--mtn);}
+.pop-tag{
+  position:absolute;top:14px;right:14px;
+  font-size:.68rem;font-weight:700;letter-spacing:.5px;
+  font-family:'DM Mono',monospace;border-radius:5px;
+  padding:3px 8px;text-transform:uppercase;
+}
+.pop-tag.hot{background:var(--tel);color:#fff;}
+.pop-tag.best{background:var(--mtn);color:#000;}
+.pop-net{
+  font-size:.72rem;font-weight:700;
+  font-family:'DM Mono',monospace;
+  letter-spacing:.5px;margin-bottom:8px;
+}
+.mtn-text{color:var(--mtn);}
+.tel-text{color:var(--tel);}
+.at-text{color:var(--at);}
+.pop-volume{
+  font-size:2.2rem;font-weight:800;
+  color:var(--white);line-height:1;
+  letter-spacing:-1px;
+}
+.pop-volume sup{font-size:1rem;font-weight:600;vertical-align:top;margin-top:6px;display:inline-block;}
+.pop-validity{
+  font-size:.77rem;color:var(--muted);
+  font-family:'DM Mono',monospace;
+  margin:5px 0 16px;
+}
+.pop-price{
+  margin-top:auto;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.price-val{font-size:1.2rem;font-weight:700;color:var(--white);}
+.price-val span{font-size:.75rem;color:var(--muted);font-weight:400;}
+.add-btn{
+  border:none;border-radius:8px;
+  padding:8px 14px;font-family:inherit;
+  font-size:.8rem;font-weight:700;cursor:pointer;
+  transition:all .15s;
+}
+.add-btn.mtn-btn{background:var(--mtn);color:var(--black);}
+.add-btn.tel-btn{background:var(--tel);color:#fff;}
+.add-btn.at-btn{background:var(--at);color:#fff;}
+.add-btn:hover{opacity:.85;transform:scale(1.04);}
+.add-btn.added{background:var(--green)!important;color:#fff!important;}
+
+/* ── WHY US ── */
+.why-section{
+  max-width:1100px;margin:0 auto;
+  padding:0 28px 56px;
+}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.why-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--r);padding:28px 24px;
+}
+.why-icon{
+  width:46px;height:46px;border-radius:12px;
+  display:grid;place-items:center;
+  font-size:1.4rem;margin-bottom:16px;
+}
+.why-icon.g{background:rgba(0,185,107,.12);}
+.why-icon.y{background:rgba(255,204,0,.12);}
+.why-icon.b{background:rgba(0,115,207,.12);}
+.why-title{font-size:1rem;font-weight:700;color:var(--white);margin-bottom:8px;}
+.why-desc{font-size:.85rem;color:var(--muted);line-height:1.6;}
+
+/* ── CTA BANNER ── */
+.cta-banner{
+  max-width:1100px;margin:0 auto 60px;padding:0 28px;
+}
+.cta-inner{
+  background:linear-gradient(135deg,#1a1400,#1f1a00);
+  border:1px solid rgba(255,204,0,.2);
+  border-radius:20px;padding:48px 40px;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:28px;flex-wrap:wrap;
+}
+.cta-text h2{font-size:1.6rem;font-weight:800;color:var(--white);margin-bottom:8px;}
+.cta-text p{color:var(--muted);font-size:.9rem;}
+
+/* ── PRODUCTS PAGE ── */
+.products-page{max-width:1100px;margin:0 auto;padding:36px 28px 60px;}
+.products-header{margin-bottom:28px;}
+.products-header h2{font-size:1.5rem;font-weight:800;color:var(--white);margin-bottom:6px;}
+.products-header p{color:var(--muted);font-size:.9rem;}
+.filter-bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px;}
+.filt{
+  background:var(--card);border:1px solid var(--border);
+  color:var(--muted);border-radius:999px;
+  padding:8px 18px;font-family:inherit;
+  font-size:.82rem;font-weight:600;cursor:pointer;
+  transition:all .15s;
+}
+.filt.active{background:var(--mtn);color:var(--black);border-color:var(--mtn);}
+.filt.active.tel-f{background:var(--tel);color:#fff;border-color:var(--tel);}
+.filt.active.at-f{background:var(--at);color:#fff;border-color:var(--at);}
+.filt:hover:not(.active){border-color:var(--muted);color:var(--text);}
+.products-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(230px,1fr));
+  gap:16px;
+}
+.prod-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--r);padding:22px 20px;
+  display:flex;flex-direction:column;gap:4px;
+  transition:all .17s;position:relative;overflow:hidden;
+}
+.prod-card:hover{border-color:#444;transform:translateY(-3px);}
+.prod-net-bar{
+  height:3px;border-radius:2px;margin-bottom:14px;
+}
+.prod-net-bar.mtn-bar{background:var(--mtn);}
+.prod-net-bar.tel-bar{background:var(--tel);}
+.prod-net-bar.at-bar{background:var(--at);}
+.prod-vol{font-size:2rem;font-weight:800;color:var(--white);letter-spacing:-.8px;}
+.prod-validity{font-size:.77rem;color:var(--muted);font-family:'DM Mono',monospace;margin-bottom:12px;}
+.prod-features{list-style:none;margin-bottom:16px;display:flex;flex-direction:column;gap:6px;}
+.prod-features li{font-size:.8rem;color:#999;display:flex;align-items:center;gap:7px;}
+.prod-features li::before{
+  content:'';width:12px;height:12px;border-radius:50%;
+  background:var(--green);flex-shrink:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='0 0 8 8'%3E%3Cpath d='M1 4l2 2 4-4' stroke='%23000' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:center;
+}
+.prod-footer{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-top:auto;padding-top:14px;
+  border-top:1px solid var(--border);
+}
+.prod-price{font-size:1.25rem;font-weight:800;color:var(--white);}
+
+/* ── ORDER FORM MODAL ── */
+.modal-overlay{
+  display:none;position:fixed;inset:0;
+  background:rgba(0,0,0,.75);z-index:400;
+  align-items:center;justify-content:center;padding:20px;
+}
+.modal-overlay.open{display:flex;}
+.modal{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:20px;padding:32px 28px;
+  width:100%;max-width:440px;
+  position:relative;
+}
+.modal h3{font-size:1.15rem;font-weight:800;color:var(--white);margin-bottom:6px;}
+.modal-sub{font-size:.83rem;color:var(--muted);margin-bottom:24px;}
+.modal-plan{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:14px 16px;margin-bottom:20px;
+  display:flex;align-items:center;gap:12px;
+}
+.modal-plan-icon{
+  width:40px;height:40px;border-radius:10px;
+  display:grid;place-items:center;font-weight:800;font-size:.85rem;
+  flex-shrink:0;
+}
+.modal-plan-name{font-size:.9rem;font-weight:700;color:var(--white);}
+.modal-plan-price{font-size:.82rem;color:var(--muted);font-family:'DM Mono',monospace;}
+label{font-size:.82rem;font-weight:600;color:var(--muted);display:block;margin-bottom:6px;}
+.field{
+  background:var(--card);border:1.5px solid var(--border);
+  border-radius:10px;padding:12px 14px;
+  color:var(--white);font-family:inherit;font-size:.95rem;
+  outline:none;width:100%;transition:border-color .2s;
+  margin-bottom:14px;
+}
+.field::placeholder{color:#444;}
+.field:focus{border-color:var(--mtn);}
+.modal-close{
+  position:absolute;top:16px;right:16px;
+  background:var(--card);border:1px solid var(--border);
+  color:var(--text);border-radius:8px;
+  width:32px;height:32px;cursor:pointer;font-size:1rem;
+  display:grid;place-items:center;
+}
+.submit-btn{
+  width:100%;background:var(--mtn);color:var(--black);
+  border:none;border-radius:12px;padding:15px;
+  font-family:inherit;font-size:1rem;font-weight:800;
+  cursor:pointer;transition:all .15s;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.submit-btn:hover{background:var(--mtn-dark);transform:translateY(-1px);box-shadow:0 8px 24px rgba(255,204,0,.3);}
+.submit-btn.tel-submit{background:var(--tel)!important;color:#fff!important;}
+.submit-btn.tel-submit:hover{background:var(--tel-dark)!important;box-shadow:0 8px 24px rgba(226,0,26,.3)!important;}
+.submit-btn.at-submit{background:var(--at)!important;color:#fff!important;}
+.submit-btn.at-submit:hover{background:var(--at-dark)!important;box-shadow:0 8px 24px rgba(0,115,207,.3)!important;}
+
+/* ── CART DRAWER ── */
+.overlay-drawer{
+  display:none;position:fixed;inset:0;
+  background:rgba(0,0,0,.65);z-index:300;
+}
+.overlay-drawer.open{display:block;}
+.drawer{
+  position:fixed;top:0;right:-420px;
+  width:400px;max-width:100vw;height:100%;
+  background:var(--surface);border-left:1px solid var(--border);
+  z-index:350;padding:28px 22px;
+  overflow-y:auto;display:flex;flex-direction:column;gap:16px;
+  transition:right .3s cubic-bezier(.4,0,.2,1);
+}
+.drawer.open{right:0;}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;}
+.drawer-title{font-size:1.1rem;font-weight:800;color:var(--white);}
+.drawer-close{
+  background:var(--card);border:1px solid var(--border);
+  color:var(--text);border-radius:8px;
+  width:34px;height:34px;cursor:pointer;font-size:1rem;
+  display:grid;place-items:center;
+}
+.cart-list{display:flex;flex-direction:column;gap:12px;flex:1;}
+.cart-empty{text-align:center;color:var(--muted);padding:60px 0;font-size:.9rem;}
+.cart-item{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:14px;
+  display:flex;align-items:center;gap:12px;
+}
+.ci-icon{
+  width:40px;height:40px;border-radius:10px;
+  display:grid;place-items:center;font-weight:800;font-size:.8rem;
+  flex-shrink:0;
+}
+.ci-info{flex:1;}
+.ci-name{font-size:.88rem;font-weight:700;color:var(--white);}
+.ci-phone{font-size:.77rem;color:var(--muted);font-family:'DM Mono',monospace;}
+.ci-price{font-size:.82rem;font-weight:700;margin-top:2px;}
+.ci-remove{
+  background:none;border:1px solid var(--border);
+  color:var(--muted);border-radius:7px;
+  width:28px;height:28px;cursor:pointer;font-size:.85rem;
+  display:grid;place-items:center;transition:all .15s;
+}
+.ci-remove:hover{border-color:#e55;color:#e55;}
+.drawer-foot{border-top:1px solid var(--border);padding-top:16px;}
+.total-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;}
+.total-label{color:var(--muted);font-size:.88rem;}
+.total-val{font-size:1.3rem;font-weight:800;color:var(--mtn);font-family:'DM Mono',monospace;}
+.checkout-btn{
+  width:100%;background:var(--green);color:var(--white);
+  border:none;border-radius:12px;padding:15px;
+  font-family:inherit;font-size:.95rem;font-weight:800;
+  cursor:pointer;transition:all .15s;
+}
+.checkout-btn:hover{opacity:.88;transform:translateY(-1px);}
+
+/* ── TRACK PAGE ── */
+.track-page{max-width:600px;margin:0 auto;padding:48px 28px;}
+.track-page h2{font-size:1.5rem;font-weight:800;color:var(--white);margin-bottom:8px;}
+.track-page p{color:var(--muted);font-size:.9rem;margin-bottom:28px;}
+.track-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--r);padding:28px;
+}
+.track-result{
+  margin-top:20px;background:var(--surface);
+  border:1px solid var(--border);border-radius:12px;
+  padding:20px;display:none;
+}
+.track-result.show{display:block;}
+.track-status{
+  display:flex;align-items:center;gap:10px;
+  margin-bottom:14px;
+}
+.status-dot{width:10px;height:10px;border-radius:50%;}
+.status-dot.pending{background:#f59e0b;}
+.status-dot.delivered{background:var(--green);}
+.track-details{display:flex;flex-direction:column;gap:8px;}
+.track-row{display:flex;justify-content:space-between;font-size:.85rem;}
+.track-row span:first-child{color:var(--muted);}
+.track-row span:last-child{color:var(--white);font-weight:600;}
+
+/* ── ABOUT PAGE ── */
+.about-page{max-width:800px;margin:0 auto;padding:48px 28px 60px;}
+.about-page h2{font-size:1.8rem;font-weight:800;color:var(--white);margin-bottom:14px;}
+.about-page p{color:var(--muted);font-size:.95rem;line-height:1.7;margin-bottom:16px;}
+.contact-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:32px;}
+.contact-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--r);padding:22px;
+  display:flex;align-items:center;gap:14px;
+  text-decoration:none;transition:all .15s;
+}
+.contact-card:hover{border-color:var(--muted);}
+.contact-icon{
+  width:44px;height:44px;border-radius:12px;
+  display:grid;place-items:center;font-size:1.3rem;flex-shrink:0;
+}
+
+/* ── FOOTER ── */
+footer{
+  background:#111116;border-top:1px solid var(--border);
+  padding:48px 28px 28px;
+}
+.footer-inner{max-width:1100px;margin:0 auto;}
+.footer-top{
+  display:grid;grid-template-columns:1.5fr 1fr 1fr;
+  gap:40px;margin-bottom:36px;
+}
+.footer-brand .logo{margin-bottom:12px;}
+.footer-brand p{font-size:.85rem;color:var(--muted);line-height:1.6;margin-bottom:16px;}
+.wa-join{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--green);color:#fff;
+  border-radius:10px;padding:9px 18px;
+  font-size:.82rem;font-weight:700;text-decoration:none;
+  transition:opacity .15s;
+}
+.wa-join:hover{opacity:.85;}
+.footer-col h4{font-size:.85rem;font-weight:700;color:var(--white);margin-bottom:14px;}
+.footer-col a{
+  display:block;font-size:.83rem;color:var(--muted);
+  text-decoration:none;margin-bottom:8px;
+  transition:color .15s;
+}
+.footer-col a:hover{color:var(--text);}
+.footer-bottom{
+  display:flex;align-items:center;justify-content:space-between;
+  border-top:1px solid var(--border);padding-top:20px;
+  font-size:.78rem;color:var(--muted);flex-wrap:wrap;gap:10px;
+}
+
+/* ── TOAST ── */
+.toast{
+  position:fixed;bottom:28px;left:50%;
+  transform:translateX(-50%) translateY(16px);
+  background:var(--green);color:var(--black);
+  border-radius:12px;padding:12px 22px;
+  font-weight:700;font-size:.88rem;
+  z-index:600;opacity:0;transition:all .3s;white-space:nowrap;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* ── WHATSAPP FLOAT ── */
+.wa-float{
+  position:fixed;bottom:28px;right:28px;z-index:250;
+  background:var(--green);color:#fff;
+  border-radius:50%;width:54px;height:54px;
+  display:grid;place-items:center;font-size:1.5rem;
+  box-shadow:0 6px 24px rgba(0,185,107,.45);
+  text-decoration:none;transition:all .15s;
+}
+.wa-float:hover{transform:scale(1.1);}
+
+/* ── RESPONSIVE ── */
+@media(max-width:768px){
+  .hero{grid-template-columns:1fr;gap:32px;}
+  .hero-stats{grid-template-columns:1fr 1fr;}
+  .networks-grid{grid-template-columns:1fr;}
+  .why-grid{grid-template-columns:1fr;}
+  .footer-top{grid-template-columns:1fr;}
+  .contact-grid{grid-template-columns:1fr;}
+  nav{padding:12px 16px;}
+  .nav-links{display:none;}
+  .products-page,.networks-section,.popular-section,.why-section,.cta-banner{padding-left:16px;padding-right:16px;}
+}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-status">
+    <div class="dot"></div>
+    <span>Open Now · Delivery: 10min – 1hr</span>
+  </div>
+  <div class="topbar-contacts">
+    <a href="tel:0558011813">📞 0558011813</a>
+    <a href="https://wa.me/233558011813" target="_blank">💬 WhatsApp</a>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a class="logo" href="#" onclick="showPage('home')">
+    <div class="logo-icon">E</div>
+    Eslyn's Data Hub
+  </a>
+  <div class="nav-links">
+    <a href="#" class="active" id="nav-home" onclick="showPage('home');return false;">Home</a>
+    <a href="#" id="nav-products" onclick="showPage('products');return false;">Buy Data</a>
+    <a href="#" id="nav-track" onclick="showPage('track');return false;">Track Order</a>
+    <a href="#" id="nav-about" onclick="showPage('about');return false;">About</a>
+  </div>
+  <div class="nav-right">
+    <a class="wa-btn" href="https://wa.me/233558011813?text=Hi, I'd like to buy data bundles" target="_blank">
+      💬 WhatsApp
+    </a>
+    <button class="cart-btn" onclick="toggleCart()">
+      🛒 Cart <span class="cart-badge" id="cartCount">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- ══ HOME PAGE ══ -->
+<div class="page active" id="page-home">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div>
+      <div class="hero-label"><span class="dot"></span> Instant Delivery</div>
+      <h1>Buy Data Bundles<br>At <em>Unbeatable</em> Prices</h1>
+      <p class="hero-desc">MTN, Telecel &amp; AirtelTigo bundles delivered to your phone within minutes. Safe, fast, and reliable.</p>
+      <div class="hero-ctas">
+        <button class="btn-primary" onclick="showPage('products')">Shop Now</button>
+        <a class="btn-ghost" href="#" onclick="showPage('track');return false;">Track Order</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-card">
+        <div class="stat-icon">⚡</div>
+        <div class="stat-val">10–60</div>
+        <div class="stat-label">Min Delivery</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🔒</div>
+        <div class="stat-val">100%</div>
+        <div class="stat-label">Secure</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🕐</div>
+        <div class="stat-val">24/7</div>
+        <div class="stat-label">Available</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">📶</div>
+        <div class="stat-val">3</div>
+        <div class="stat-label">All Networks</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NETWORKS -->
+  <section class="networks-section">
+    <div class="sec-header">
+      <div class="sec-title">Choose Your Network</div>
+      <span class="sec-link" onclick="showPage('products')">View All →</span>
+    </div>
+    <div class="networks-grid">
+      <div class="net-card mtn" onclick="showPageWithFilter('products','MTN')">
+        <div class="net-card-glow"></div>
+        <div class="net-badge">MTN</div>
+        <div class="net-name">MTN Ghana</div>
+        <div class="net-count">14 bundles available</div>
+        <div class="net-cta">View Bundles →</div>
+      </div>
+      <div class="net-card tel" onclick="showPageWithFilter('products','Telecel')">
+        <div class="net-card-glow"></div>
+        <div class="net-badge">T</div>
+        <div class="net-name">Telecel</div>
+        <div class="net-count">10 bundles available</div>
+        <div class="net-cta">View Bundles →</div>
+      </div>
+      <div class="net-card at" onclick="showPageWithFilter('products','AirtelTigo')">
+        <div class="net-card-glow"></div>
+        <div class="net-badge">AT</div>
+        <div class="net-name">AirtelTigo</div>
+        <div class="net-count">14 bundles available</div>
+        <div class="net-cta">View Bundles →</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- POPULAR -->
+  <section class="popular-section">
+    <div class="sec-header">
+      <div class="sec-title">Popular Bundles</div>
+      <span class="sec-link" onclick="showPage('products')">See All →</span>
+    </div>
+    <div class="popular-grid" id="popularGrid"></div>
+  </section>
+
+  <!-- WHY US -->
+  <section class="why-section">
+    <div class="sec-header"><div class="sec-title">Why Buy From Us?</div></div>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon g">✅</div>
+        <div class="why-title">Guaranteed Delivery</div>
+        <div class="why-desc">Your data is always delivered. If there's any issue, we'll fix it or refund you.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon y">⚡</div>
+        <div class="why-title">Super Fast</div>
+        <div class="why-desc">Most orders are delivered within 10–30 minutes. No long waits.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon b">🔒</div>
+        <div class="why-title">Safe &amp; Secure</div>
+        <div class="why-desc">Secure payment processing. Your data and money are always protected.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <div class="cta-banner">
+    <div class="cta-inner">
+      <div class="cta-text">
+        <h2>Ready to Get Started?</h2>
+        <p>Choose your network and buy data in seconds.</p>
+      </div>
+      <button class="btn-primary" onclick="showPage('products')">Buy Data Now →</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══ PRODUCTS PAGE ══ -->
+<div class="page" id="page-products">
+  <div class="products-page">
+    <div class="products-header">
+      <h2>All Data Bundles</h2>
+      <p>Select a bundle, enter your phone number and pay via WhatsApp.</p>
+    </div>
+    <div class="filter-bar">
+      <button class="filt active" onclick="filterProducts('All',this)">All Networks</button>
+      <button class="filt" onclick="filterProducts('MTN',this)">MTN</button>
+      <button class="filt tel-f" onclick="filterProducts('Telecel',this)">Telecel</button>
+      <button class="filt at-f" onclick="filterProducts('AirtelTigo',this)">AirtelTigo</button>
+    </div>
+    <div class="products-grid" id="productsGrid"></div>
+  </div>
+</div>
+
+<!-- ══ TRACK PAGE ══ -->
+<div class="page" id="page-track">
+  <div class="track-page">
+    <h2>Track Your Order</h2>
+    <p>Enter your order ID or phone number to check the status of your data purchase.</p>
+    <div class="track-card">
+      <label>Order ID or Phone Number</label>
+      <input class="field" id="trackInput" placeholder="e.g. ORD-00123 or 024XXXXXXX">
+      <button class="btn-primary" style="width:100%;margin-top:4px;" onclick="trackOrder()">Track Order</button>
+      <div class="track-result" id="trackResult">
+        <div class="track-status">
+          <div class="status-dot delivered" id="statusDot"></div>
+          <strong id="statusText" style="color:#fff;"></strong>
+        </div>
+        <div class="track-details" id="trackDetails"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ ABOUT PAGE ══ -->
+<div class="page" id="page-about">
+  <div class="about-page">
+    <h2>About Eslyn's Data Hub</h2>
+    <p>Eslyn's Data Hub is your trusted source for affordable, fast, and reliable mobile data bundles in Ghana. We offer MTN, Telecel, and AirtelTigo data at the best prices on the market.</p>
+    <p>Our mission is simple: get you connected quickly and without stress. Most orders are fulfilled within 10–60 minutes, and we're available around the clock so you're never left without data.</p>
+    <p>We pride ourselves on transparency, reliability, and customer satisfaction. If there's ever a problem with your order, we'll make it right — guaranteed.</p>
+    <div class="contact-grid">
+      <a class="contact-card" href="tel:0558011813">
+        <div class="contact-icon" style="background:rgba(255,204,0,.1);">📞</div>
+        <div>
+          <div style="font-size:.82rem;color:var(--muted);margin-bottom:3px;">Call Us</div>
+          <div style="font-size:.95rem;font-weight:700;color:#fff;">0558011813</div>
+        </div>
+      </a>
+      <a class="contact-card" href="https://wa.me/233558011813" target="_blank">
+        <div class="contact-icon" style="background:rgba(0,185,107,.1);">💬</div>
+        <div>
+          <div style="font-size:.82rem;color:var(--muted);margin-bottom:3px;">WhatsApp</div>
+          <div style="font-size:.95rem;font-weight:700;color:#fff;">0558011813</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo" style="margin-bottom:12px;">
+          <div class="logo-icon">E</div>
+          Eslyn's Data Hub
+        </div>
+        <p>Affordable, reliable and fast delivery of data bundles across all major networks in Ghana.</p>
+        <a class="wa-join" href="https://wa.me/233558011813" target="_blank">💬 Join Our WhatsApp</a>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <a href="#" onclick="showPage('home');return false;">Home</a>
+        <a href="#" onclick="showPage('products');return false;">Buy Data</a>
+        <a href="#" onclick="showPage('track');return false;">Track Order</a>
+        <a href="#" onclick="showPage('about');return false;">About</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact Us</h4>
+        <a href="tel:0558011813">📞 0558011813</a>
+        <a href="https://wa.me/233558011813" target="_blank">💬 WhatsApp Us</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Eslyn's Data Hub. All rights reserved.</span>
+      <span>Powered by Eslyn's Data Hub Ghana</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ORDER MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <h3>Complete Your Order</h3>
+    <p class="modal-sub">Enter your details below to proceed.</p>
+    <div class="modal-plan" id="modalPlan"></div>
+    <label>Your Phone Number</label>
+    <input class="field" id="modalPhone" type="tel" maxlength="10" placeholder="024XXXXXXX">
+    <label>Recipient's Number <span style="color:var(--muted);font-weight:400;">(leave blank if same)</span></label>
+    <input class="field" id="modalRecipient" type="tel" maxlength="10" placeholder="024XXXXXXX (optional)">
+    <button class="submit-btn" id="submitBtn" onclick="submitOrder()">
+      Continue on WhatsApp 💬
+    </button>
+  </div>
+</div>
+
+<!-- CART DRAWER -->
+<div class="overlay-drawer" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="drawer" id="cartDrawer">
+  <div class="drawer-head">
+    <span class="drawer-title">Your Cart</span>
+    <button class="drawer-close" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-list" id="cartList">
+    <div class="cart-empty">No items yet.<br>Add a bundle to get started.</div>
+  </div>
+  <div class="drawer-foot" id="drawerFoot" style="display:none">
+    <div class="total-row">
+      <span class="total-label">Total</span>
+      <span class="total-val" id="cartTotal">GH₵0.00</span>
+    </div>
+    <button class="checkout-btn" onclick="cartCheckout()">Checkout via WhatsApp 💬</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- WA FLOAT -->
+<a class="wa-float" href="https://wa.me/233558011813?text=Hi, I'd like to buy data bundles" target="_blank" title="Chat on WhatsApp">💬</a>
+
+<script>
+// ── DATA ──
+const plans = [
+  // MTN (1GB=GH₵5.50)
+  {id:1,net:'MTN',vol:'500MB',validity:'1 Day',price:2.75,features:['Browsing','Social Media','WhatsApp']},
+  {id:2,net:'MTN',vol:'1GB',validity:'1 Day',price:5.50,features:['Browsing','YouTube','WhatsApp'],popular:true,tag:'best'},
+  {id:3,net:'MTN',vol:'2GB',validity:'2 Days',price:11.00,features:['Streaming','YouTube','WhatsApp'],popular:true,tag:'hot'},
+  {id:4,net:'MTN',vol:'3GB',validity:'7 Days',price:16.50,features:['HD Streaming','Downloads','Hotspot']},
+  {id:5,net:'MTN',vol:'5GB',validity:'7 Days',price:27.50,features:['HD Streaming','Downloads','Hotspot']},
+  {id:6,net:'MTN',vol:'6GB',validity:'30 Days',price:33.00,features:['Streaming','Downloads','Social','Hotspot']},
+  {id:7,net:'MTN',vol:'10GB',validity:'30 Days',price:55.00,features:['4K Streaming','Large Downloads','Hotspot'],popular:true,tag:'best'},
+  {id:8,net:'MTN',vol:'15GB',validity:'30 Days',price:82.50,features:['4K Streaming','Downloads','Multi-device']},
+  {id:9,net:'MTN',vol:'20GB',validity:'30 Days',price:110.00,features:['Unlimited Streaming','Downloads','Priority Speed']},
+  {id:10,net:'MTN',vol:'30GB',validity:'30 Days',price:165.00,features:['Unlimited Streaming','Hotspot','Multi-device']},
+  {id:11,net:'MTN',vol:'50GB',validity:'30 Days',price:275.00,features:['Max Speed','Hotspot','Priority Network']},
+  {id:12,net:'MTN',vol:'100MB',validity:'1 Day',price:0.55,features:['Light Browsing','WhatsApp']},
+  {id:13,net:'MTN',vol:'200MB',validity:'1 Day',price:1.10,features:['Browsing','Social Media']},
+  {id:14,net:'MTN',vol:'4GB',validity:'7 Days',price:22.00,features:['Streaming','Downloads','Hotspot']},
+  // Telecel (competitive pricing)
+  {id:15,net:'Telecel',vol:'1GB',validity:'1 Day',price:5.00,features:['Browsing','Social Media','WhatsApp'],popular:true,tag:'best'},
+  {id:16,net:'Telecel',vol:'2GB',validity:'2 Days',price:9.50,features:['Streaming','WhatsApp','Social']},
+  {id:17,net:'Telecel',vol:'3GB',validity:'7 Days',price:14.00,features:['HD Streaming','Downloads','Hotspot']},
+  {id:18,net:'Telecel',vol:'5GB',validity:'7 Days',price:22.00,features:['HD Streaming','Downloads','Hotspot']},
+  {id:19,net:'Telecel',vol:'10GB',validity:'30 Days',price:40.00,features:['4K Streaming','Downloads','Hotspot'],popular:true,tag:'hot'},
+  {id:20,net:'Telecel',vol:'15GB',validity:'30 Days',price:58.00,features:['4K Streaming','Downloads','Multi-device']},
+  {id:21,net:'Telecel',vol:'20GB',validity:'30 Days',price:75.00,features:['Unlimited Streaming','Priority Speed']},
+  {id:22,net:'Telecel',vol:'30GB',validity:'30 Days',price:110.00,features:['Unlimited Streaming','Hotspot']},
+  {id:23,net:'Telecel',vol:'50GB',validity:'30 Days',price:180.00,features:['Max Speed','Priority Network']},
+  {id:24,net:'Telecel',vol:'500MB',validity:'1 Day',price:2.50,features:['Browsing','WhatsApp']},
+  // AirtelTigo
+  {id:25,net:'AirtelTigo',vol:'1GB',validity:'1 Day',price:5.00,features:['Browsing','Social Media','WhatsApp'],popular:true,tag:'best'},
+  {id:26,net:'AirtelTigo',vol:'2GB',validity:'2 Days',price:9.00,features:['Streaming','WhatsApp','Social']},
+  {id:27,net:'AirtelTigo',vol:'3GB',validity:'7 Days',price:13.50,features:['HD Streaming','Downloads','Hotspot']},
+  {id:28,net:'AirtelTigo',vol:'5GB',validity:'7 Days',price:21.00,features:['HD Streaming','Downloads','Hotspot']},
+  {id:29,net:'AirtelTigo',vol:'10GB',validity:'30 Days',price:40.00,features:['4K Streaming','Downloads','Hotspot'],popular:true,tag:'hot'},
+  {id:30,net:'AirtelTigo',vol:'15GB',validity:'30 Days',price:58.00,features:['4K Streaming','Downloads']},
+  {id:31,net:'AirtelTigo',vol:'20GB',validity:'30 Days',price:74.00,features:['Unlimited Streaming','Priority Speed']},
+  {id:32,net:'AirtelTigo',vol:'30GB',validity:'30 Days',price:108.00,features:['Unlimited Streaming','Hotspot']},
+  {id:33,net:'AirtelTigo',vol:'50GB',validity:'30 Days',price:175.00,features:['Max Speed','Priority Network']},
+  {id:34,net:'AirtelTigo',vol:'500MB',validity:'1 Day',price:2.50,features:['Browsing','WhatsApp']},
+  {id:35,net:'AirtelTigo',vol:'100MB',validity:'1 Day',price:0.50,features:['Light Browsing']},
+  {id:36,net:'AirtelTigo',vol:'6GB',validity:'30 Days',price:26.00,features:['Streaming','Downloads','Social']},
+  {id:37,net:'AirtelTigo',vol:'200MB',validity:'1 Day',price:1.00,features:['Browsing','Social Media']},
+  {id:38,net:'AirtelTigo',vol:'4GB',validity:'7 Days',price:18.00,features:['Streaming','Downloads','Hotspot']},
+];
+
+const netColor = {MTN:'mtn',Telecel:'tel',AirtelTigo:'at'};
+const netLabel = {MTN:'MTN',Telecel:'T',AirtelTigo:'AT'};
+const netBg    = {MTN:'#FFCC00',Telecel:'#E2001A',AirtelTigo:'#0073CF'};
+const netFg    = {MTN:'#000',Telecel:'#fff',AirtelTigo:'#fff'};
+
+let cart = [];
+let selectedPlan = null;
+let activeFilter = 'All';
+
+// ── PAGES ──
+function showPage(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a=>{
+    a.classList.remove('active');
+    if(a.id==='nav-'+name) a.classList.add('active');
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(name==='products') renderProducts(activeFilter);
+}
+
+function showPageWithFilter(name, filter){
+  activeFilter = filter;
+  showPage(name);
+  document.querySelectorAll('.filt').forEach(b=>{
+    b.classList.remove('active');
+    if(b.textContent.trim()===filter||(filter==='All'&&b.textContent.includes('All'))) b.classList.add('active');
+  });
+}
+
+// ── RENDER POPULAR ──
+function renderPopular(){
+  const pop = plans.filter(p=>p.popular).slice(0,4);
+  const g = document.getElementById('popularGrid');
+  g.innerHTML = pop.map(p=>`
+    <div class="pop-card ${p.tag==='best'?'featured':''}">
+      ${p.tag?`<div class="pop-tag ${p.tag}">${p.tag==='best'?'Best Value':'🔥 Hot'}</div>`:''}
+      <div class="pop-net ${netColor[p.net]+'-text'}">${p.net.toUpperCase()}</div>
+      <div class="pop-volume">${p.vol.replace('GB','<sup>GB</sup>').replace('MB','<sup>MB</sup>')}</div>
+      <div class="pop-validity">${p.validity}</div>
+      <div class="pop-price">
+        <div class="price-val">GH₵${p.price.toFixed(2)}<span> cedis</span></div>
+        <button class="add-btn ${netColor[p.net]+'-btn'}" id="popbtn-${p.id}" onclick="openModal(${p.id})">Buy</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ── RENDER PRODUCTS ──
+function renderProducts(filter='All'){
+  const filtered = filter==='All' ? plans : plans.filter(p=>p.net===filter);
+  const g = document.getElementById('productsGrid');
+  g.innerHTML = filtered.map(p=>`
+    <div class="prod-card">
+      <div class="prod-net-bar ${netColor[p.net]+'-bar'}"></div>
+      <div class="pop-net ${netColor[p.net]+'-text'}" style="font-size:.72rem;font-weight:700;font-family:'DM Mono',monospace;letter-spacing:.5px;margin-bottom:6px;">${p.net}</div>
+      <div class="prod-vol">${p.vol}</div>
+      <div class="prod-validity">${p.validity}</div>
+      <ul class="prod-features">
+        ${p.features.map(f=>`<li>${f}</li>`).join('')}
+      </ul>
+      <div class="prod-footer">
+        <div class="prod-price">GH₵${p.price.toFixed(2)}</div>
+        <button class="add-btn ${netColor[p.net]+'-btn'}" onclick="openModal(${p.id})">Buy</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterProducts(filter, btn){
+  activeFilter = filter;
+  document.querySelectorAll('.filt').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderProducts(filter);
+}
+
+// ── MODAL ──
+function openModal(id){
+  selectedPlan = plans.find(p=>p.id===id);
+  const mp = document.getElementById('modalPlan');
+  mp.innerHTML = `
+    <div class="modal-plan-icon" style="background:${netBg[selectedPlan.net]};color:${netFg[selectedPlan.net]};">${netLabel[selectedPlan.net]}</div>
+    <div>
+      <div class="modal-plan-name">${selectedPlan.net} · ${selectedPlan.vol} · ${selectedPlan.validity}</div>
+      <div class="modal-plan-price">GH₵${selectedPlan.price.toFixed(2)}</div>
+    </div>`;
+  const sub = document.getElementById('submitBtn');
+  sub.className='submit-btn';
+  if(selectedPlan.net==='Telecel') sub.classList.add('tel-submit');
+  if(selectedPlan.net==='AirtelTigo') sub.classList.add('at-submit');
+  document.getElementById('modalPhone').value='';
+  document.getElementById('modalRecipient').value='';
+  document.getElementById('modalOverlay').classList.add('open');
+}
+
+function closeModal(){
+  document.getElementById('modalOverlay').classList.remove('open');
+  selectedPlan=null;
+}
+
+function submitOrder(){
+  const phone = document.getElementById('modalPhone').value.trim();
+  const recip = document.getElementById('modalRecipient').value.trim();
+  if(!phone||phone.length<10){showToast('⚠️ Enter a valid 10-digit number');return;}
+  const recipient = recip||phone;
+  const msg = encodeURIComponent(`Hi Eslyn's Data Hub! I'd like to buy:\n\n📶 Network: ${selectedPlan.net}\n📦 Bundle: ${selectedPlan.vol} (${selectedPlan.validity})\n💰 Price: GH₵${selectedPlan.price.toFixed(2)}\n📱 My Number: ${phone}\n📲 Recipient: ${recipient}\n\nPlease confirm my order. Thank you!`);
+  window.open(`https://wa.me/233558011813?text=${msg}`,'_blank');
+  // also add to cart
+  cart.push({...selectedPlan, phone, recipient, cartId: Date.now()});
+  updateCartUI();
+  closeModal();
+  showToast(`✓ ${selectedPlan.vol} ${selectedPlan.net} order sent!`);
+}
+
+// ── CART ──
+function toggleCart(){
+  document.getElementById('cartDrawer').classList.toggle('open');
+  document.getElementById('cartOverlay').classList.toggle('open');
+}
+
+function updateCartUI(){
+  document.getElementById('cartCount').textContent = cart.length;
+  const list = document.getElementById('cartList');
+  const foot = document.getElementById('drawerFoot');
+  if(!cart.length){
+    list.innerHTML='<div class="cart-empty">No items yet.<br>Add a bundle to get started.</div>';
+    foot.style.display='none';return;
+  }
+  list.innerHTML = cart.map(item=>`
+    <div class="cart-item">
+      <div class="ci-icon" style="background:${netBg[item.net]};color:${netFg[item.net]};">${netLabel[item.net]}</div>
+      <div class="ci-info">
+        <div class="ci-name">${item.net} · ${item.vol}</div>
+        <div class="ci-phone">${item.phone}</div>
+        <div class="ci-price ${netColor[item.net]+'-text'}">GH₵${item.price.toFixed(2)}</div>
+      </div>
+      <button class="ci-remove" onclick="removeFromCart(${item.cartId})">✕</button>
+    </div>
+  `).join('');
+  const total = cart.reduce((s,c)=>s+c.price,0);
+  document.getElementById('cartTotal').textContent=`GH₵${total.toFixed(2)}`;
+  foot.style.display='block';
+}
+
+function removeFromCart(cartId){
+  cart = cart.filter(c=>c.cartId!==cartId);
+  updateCartUI();
+}
+
+function cartCheckout(){
+  if(!cart.length)return;
+  const summary = cart.map(i=>`• ${i.net} ${i.vol} (${i.validity}) – GH₵${i.price.toFixed(2)} → ${i.phone}`).join('\n');
+  const total = cart.reduce((s,c)=>s+c.price,0);
+  const msg = encodeURIComponent(`Hi! I'd like to place these orders:\n\n${summary}\n\nTotal: GH₵${total.toFixed(2)}\n\nPlease confirm. Thank you!`);
+  window.open(`https://wa.me/233558011813?text=${msg}`,'_blank');
+  showToast('🎉 Order sent via WhatsApp!');
+  cart=[];updateCartUI();toggleCart();
+}
+
+// ── TRACK ORDER ──
+function trackOrder(){
+  const val = document.getElementById('trackInput').value.trim();
+  if(!val){showToast('⚠️ Enter an order ID or phone number');return;}
+  const res = document.getElementById('trackResult');
+  const dot = document.getElementById('statusDot');
+  const txt = document.getElementById('statusText');
+  const det = document.getElementById('trackDetails');
+  // Simulated demo response
+  const demo = val.startsWith('ORD')||val.length>=10;
+  if(demo){
+    dot.className='status-dot delivered';
+    txt.textContent='Delivered';
+    det.innerHTML=`
+      <div class="track-row"><span>Order ID</span><span>${val.startsWith('ORD')?val:'ORD-00'+Math.floor(Math.random()*999+100)}</span></div>
+      <div class="track-row"><span>Bundle</span><span>MTN 1GB – 1 Day</span></div>
+      <div class="track-row"><span>Amount</span><span>GH₵5.50</span></div>
+      <div class="track-row"><span>Status</span><span style="color:var(--green);">✓ Delivered</span></div>
+      <div class="track-row"><span>Delivered At</span><span>${new Date().toLocaleTimeString('en-GH')}</span></div>`;
+  } else {
+    dot.className='status-dot pending';
+    txt.textContent='Not Found';
+    det.innerHTML=`<div class="track-row"><span>Result</span><span style="color:#f59e0b;">No order found for this input. Try a different ID or contact us.</span></div>`;
+  }
+  res.classList.add('show');
+}
+
+// ── TOAST ──
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2800);
+}
+
+// ── INIT ──
+renderPopular();
+renderProducts('All');
+</script>
+</body>
+</html>
